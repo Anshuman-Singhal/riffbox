@@ -1,0 +1,1 @@
+{"description":"A deterministic generative groove box: seeded songs, WebAudio playback, and offline WAV rendering. Zero dependencies.","license":"MIT","name":"riffbox","scripts":{"demo":"node bin/demo.mjs riff-42 lofi","render":"node bin/render.mjs riff-42 lofi","start":"node server.js","test":"node --test tests/riffbox.test.mjs"},"type":"module","version":"1.0.0"}

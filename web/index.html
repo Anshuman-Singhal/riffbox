@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>riffbox: a generative groove box</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>riffbox</h1>
+  <p class="tagline">Type a seed. Get a song. Every seed is a different groove, and the same seed always plays the same song.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Song controls">
+    <label>Seed
+      <input id="seed" type="text" value="riff-42" spellcheck="false">
+    </label>
+    <button id="random-seed" type="button" title="Pick a random seed">Random</button>
+    <label>Genre
+      <select id="genre">
+        <option value="lofi" selected>Lo-fi</option>
+        <option value="house">House</option>
+        <option value="boombap">Boom-bap</option>
+        <option value="dnb">Drum and bass</option>
+      </select>
+    </label>
+    <label>Mood
+      <select id="mood">
+        <option value="auto" selected>Auto</option>
+        <option value="chill">Chill</option>
+        <option value="bright">Bright</option>
+        <option value="dark">Dark</option>
+        <option value="driving">Driving</option>
+      </select>
+    </label>
+    <label>Key
+      <select id="key">
+        <option value="auto" selected>Auto</option>
+        <option value="0">C</option><option value="1">C#</option><option value="2">D</option>
+        <option value="3">D#</option><option value="4">E</option><option value="5">F</option>
+        <option value="6">F#</option><option value="7">G</option><option value="8">G#</option>
+        <option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+      </select>
+    </label>
+    <label>Tempo <span id="bpm-value">79</span> BPM
+      <input id="bpm" type="range" min="60" max="180" value="79">
+    </label>
+    <button id="play" type="button" class="primary">Play</button>
+    <button id="export-wav" type="button">Export WAV</button>
+    <button id="share" type="button">Copy share link</button>
+  </section>
+
+  <section class="now-playing" aria-label="Now playing">
+    <div id="song-line">Lo-fi in D Minor pentatonic at 79 BPM</div>
+    <div id="chord-line" class="chords"></div>
+  </section>
+
+  <section class="sequencer" aria-label="Step sequencer">
+    <div class="track" data-track="kick"><span class="track-label">Kick</span><div class="cells" id="cells-kick"></div></div>
+    <div class="track" data-track="snare"><span class="track-label">Snare</span><div class="cells" id="cells-snare"></div></div>
+    <div class="track" data-track="hat"><span class="track-label">Hat</span><div class="cells" id="cells-hat"></div></div>
+    <div class="track" data-track="bass"><span class="track-label">Bass</span><div class="cells" id="cells-bass"></div></div>
+    <div class="track" data-track="lead"><span class="track-label">Lead</span><div class="cells" id="cells-lead"></div></div>
+    <div class="track" data-track="pad"><span class="track-label">Pad</span><div class="cells" id="cells-pad"></div></div>
+    <div class="ruler" id="ruler"></div>
+  </section>
+
+  <p class="hint">Click any cell to toggle that step. The grid is the song: drums, bass, and lead are all editable, and your edits export with the WAV. Share links carry the seed, genre, mood, key, and tempo in the URL hash, so a link always replays the same song.</p>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <p>A seeded RNG drives everything: the key, the chord progression (voice-led so pads move smoothly), a random-walk melody with mean reversion so it wanders without drifting, and syncopated drum patterns per genre. The browser plays it with WebAudio synthesis, no samples and no network. The WAV export uses the same note events through a pure-JavaScript offline renderer, so the file you download is exactly the song you heard.</p>
+    <p>Try these seeds: <button class="seed-link" data-seed="midnight-drive">midnight-drive</button> <button class="seed-link" data-seed="sunrise-7">sunrise-7</button> <button class="seed-link" data-seed="basement-tape">basement-tape</button> <button class="seed-link" data-seed="neon-rain">neon-rain</button></p>
+  </section>
+</main>
+
+<footer>
+  <p>riffbox: deterministic generative music. Zero dependencies, zero API keys. <a href="../README.md">README</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
