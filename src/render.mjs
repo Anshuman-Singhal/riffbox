@@ -2,7 +2,7 @@
 // Pure math, no WebAudio, no dependencies, so it runs identically in Node
 // and in the browser. Voices are simple subtractive synth voices:
 // oscillators with exponential decay envelopes, plus filtered noise for
-// drums. A feedback delay adds space to the lead and pad.
+// drums. A feedback delay over the whole finished mix adds space.
 
 import { midiToFreq } from './theory.mjs';
 import { events } from './song.mjs';
@@ -101,12 +101,12 @@ function voiceDecay(track) {
 }
 
 // Render a song to a Float32Array of mono samples, with a feedback delay
-// send on lead and pad for space.
+// over the whole finished mix for space (fixed 0.375 s, not tempo-based).
 export function renderSong(song, sampleRate = SAMPLE_RATE) {
   const totalSeconds = song.durationSeconds + 1.5; // tail for the delay
   const total = Math.floor(totalSeconds * sampleRate);
   const mix = new Float32Array(total);
-  const delayTime = Math.floor(0.375 * sampleRate); // dotted-eighth feel
+  const delayTime = Math.floor(0.375 * sampleRate); // fixed time; the live player's delay is the tempo-based one
   const delayBuf = new Float32Array(total);
   const delayFeedback = 0.35;
   const delayMix = 0.25;

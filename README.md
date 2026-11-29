@@ -10,6 +10,10 @@ genre. The browser plays it live with WebAudio synthesis, and the same note
 events render offline to a real WAV file through a pure-JavaScript synth, so
 the file you download is exactly the song you heard.
 
+For the deep version (how the RNG stream is ordered, how the pattern
+generators and the two synths work, what the tests do and do not prove, and
+the known limitations), read [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## What it does
 
 - **Seeded composition.** `compose('riff-42', { genre: 'lofi' })` returns a
